@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, HOUYAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #090414;
+      --bg-mid: #160a2e;
+      --pink: #f472b6;
+      --purple: #c084fc;
+      --gold: #f5d08a;
+      --wax: #b91c4c;
+      --wax-dark: #7f1033;
+      --paper: #fff9f2;
+      --ink: #2c1d27;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 25%, var(--bg-mid) 0%, var(--bg-deep) 70%, #030108 100%);
+      color: #fff;
+      font-family: 'Lora', Georgia, serif;
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    #starCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 100dvh;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .scene.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scene 1: Intro + Envelope */
+    .intro-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #f9a8d4;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .intro-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.6rem);
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(244, 114, 182, 0.45);
+      margin-bottom: 36px;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      width: min(340px, 88vw);
+      height: 220px;
+      cursor: pointer;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #fffaf5 0%, #f3e8df 100%);
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(244, 114, 182, 0.25);
+      overflow: hidden;
+      border: 1px solid rgba(245, 208, 138, 0.55);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: calc(min(340px, 88vw) / 2) solid transparent;
+      border-right: calc(min(340px, 88vw) / 2) solid transparent;
+      border-top: 120px solid #ede0d4;
+      transform-origin: top center;
+      transition: transform 0.7s ease;
+      z-index: 3;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.12));
+    }
+
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-to {
+      position: absolute;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--ink);
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e11d60 0%, var(--wax) 55%, var(--wax-dark) 100%);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 2px 6px rgba(255,255,255,0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      border: 2px solid rgba(245, 208, 138, 0.45);
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+
+    .wax-seal span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #fde68a;
+      text-transform: uppercase;
+    }
+
+    .envelope-wrap.opening .wax-seal {
+      transform: translateX(-50%) scale(1.3);
+      opacity: 0;
+    }
+
+    .hint-text {
+      margin-top: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #f9a8d4;
+      opacity: 0.9;
+    }
+
+    /* Scene 2: Letter */
+    .letter-card {
+      width: min(680px, 94vw);
+      max-height: 76dvh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffaf4 0%, #f7ece1 100%);
+      color: var(--ink);
+      padding: clamp(24px, 5vw, 44px);
+      border-radius: 16px;
+      border: 1.5px solid rgba(245, 208, 138, 0.7);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7), 0 0 40px rgba(192, 132, 252, 0.25);
+      text-align: left;
+      line-height: 1.85;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(185, 28, 76, 0.2);
+    }
+
+    .letter-header h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      color: var(--wax);
+    }
+
+    .letter-card p {
+      font-size: clamp(0.95rem, 1.5vw, 1.06rem);
+      margin-bottom: 15px;
+    }
+
+    .letter-sign {
+      margin-top: 18px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--wax);
+    }
+
+    .glow-btn {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
+      color: #fff;
+      border: none;
+      padding: 13px 32px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(236, 72, 153, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glow-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 36px rgba(192, 132, 252, 0.65);
+    }
+
+    /* Scene 3: Birthday Cake */
+    .cake-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      color: var(--gold);
+      margin-bottom: 10px;
+      text-shadow: 0 0 20px rgba(244, 114, 182, 0.5);
+    }
+
+    .cake-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #f9a8d4;
+      margin-bottom: 18px;
+    }
+
+    .cake-svg-wrap {
+      width: clamp(190px, 42vw, 250px);
+      height: auto;
+      margin: 8px auto;
+    }
+
+    .flame {
+      transform-origin: 110px 44px;
+      animation: flicker 0.26s infinite alternate ease-in-out;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .flame.blown {
+      opacity: 0;
+      transform: scale(0.1) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.1) rotate(2.5deg); }
+    }
+
+    .smoke-puff {
+      opacity: 0;
+    }
+
+    .smoke-puff.active {
+      opacity: 0.8;
+      animation: riseSmoke 2.2s ease-out forwards;
+    }
+
+    @keyframes riseSmoke {
+      0% { transform: translate(0, 0) scale(0.6); opacity: 0.8; }
+      100% { transform: translate(12px, -42px) scale(1.6); opacity: 0; }
+    }
+
+    .wish-msg {
+      margin-top: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--gold);
+      min-height: 36px;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .wish-msg.show {
+      opacity: 1;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -16px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 30;
+      animation: fallConfetti linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Scene 4: Galaxy & Star Portrait */
+    .galaxy-stage {
+      position: relative;
+      width: min(460px, 94vw);
+      height: min(460px, 94vw);
+      max-height: 62dvh;
+      max-width: 62dvh;
+      border-radius: 50%;
+      overflow: hidden;
+      filter: drop-shadow(0 0 32px rgba(244, 114, 182, 0.42));
+      background: radial-gradient(circle, rgba(44, 12, 72, 0.55) 0%, rgba(9, 4, 20, 0.92) 78%);
+    }
+
+    .portrait-ghost {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      opacity: 0;
+      filter: grayscale(1) contrast(1.35) brightness(0.95) drop-shadow(0 0 12px rgba(244, 114, 182, 0.4));
+      transition: opacity 1.5s ease;
+      pointer-events: none;
+      z-index: 1;
+      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 98%);
+      mask-image: radial-gradient(circle, #000 58%, transparent 98%);
+    }
+
+    .portrait-ghost.show {
+      opacity: 0.24;
+    }
+
+    #galaxyCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .portrait-title {
+      margin-top: 14px;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(244, 114, 182, 0.7);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .portrait-title.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .portrait-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #f9a8d4;
+      margin-top: 4px;
+      opacity: 0;
+      transition: opacity 1s ease 0.4s;
+    }
+
+    .portrait-sub.show {
+      opacity: 1;
+    }
+
+    .fallback-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #fde68a;
+      display: none;
+      gap: 10px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 20;
+    }
+
+    .mini-btn {
+      background: rgba(255,255,255,0.08);
+      color: var(--gold);
+      border: 1px solid rgba(245, 208, 138, 0.4);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div class="top-bar">
+    <button class="mini-btn" id="musicBtn" type="button">Melody: Off</button>
+  </div>
+
+  <!-- Scene 1: Envelope -->
+  <section class="scene active" id="scene1">
+    <p class="intro-sub">it's your day, birthday girl</p>
+    <h1 class="intro-title">For Houyam</h1>
+
+    <div class="envelope-wrap" id="envelopeWrap" role="button" tabindex="0" aria-label="Open Envelope">
+      <div class="envelope-body">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal"><span>YASSIR</span></div>
+        <div class="envelope-to">TO: HOUYAM</div>
+      </div>
+    </div>
+
+    <p class="hint-text">open it, beautiful</p>
+  </section>
+
+  <!-- Scene 2: Letter -->
+  <section class="scene" id="scene2">
+    <div class="letter-card">
+      <div class="letter-header">
+        <h2>Dear Houyam,</h2>
+      </div>
+      <p>Thank you for every bit of trust you have placed in me, and thank you for everything you have given me throughout our time together. I am deeply sorry for anything I ever did that brought you sorrow or fell short of what you deserved; believe me, I never meant to cause you pain or wound your heart.</p>
+      <p>Honestly, I don't know what words to offer, yet you remain the most radiant soul I have ever spoken to and the rarest presence I have ever known in a relationship. Yes, we made promises to one another and tried to keep them alive, yet through it all, staying true to you is the one vow I will never break, and you know it well. That night above all others cut deepest into my life; I will never forget that night or the heavy tides of emotion I carried through it.</p>
+      <p>Nor will I ever forget the day our voices first met. Do you know? Truly, I cannot drift away from thoughts of you, nor do I wish to, for you etched a mark in my memory that time can never erase. You were the girl who brought love into my world, and know too that you were a shelter and a steady wall I leaned against in my darkest hours, the very soul whose voice brought me peace and sanctuary; no words could ever capture how completely you were my whole world.</p>
+      <p>When we parted ways, I truly supported that choice—I swear, never because I stopped loving you or grew distant, only because what we were in was haram, and I couldn't even bring myself to say it out loud because I love you so deeply.</p>
+      <p>In truth, I tried to put what I feel into ink because my heart holds scattered emotions that are hard to contain, and I gathered all that lives within me into these lines, yet I feel language itself is too small to hold what is inside me.</p>
+      <p>At last, happy birthday to you, most exquisite girl in the world—may this year bring you calm days, answered prayers, gentle smiles, and every blessing your heart quietly hopes for. Never forget that I love you, and that no one else could ever take your place in my heart.</p>
+      <div class="letter-sign">— Yassir</div>
+    </div>
+
+    <button class="glow-btn" id="toCakeBtn" type="button">make a birthday wish</button>
+  </section>
+
+  <!-- Scene 3: Interactive Cake -->
+  <section class="scene" id="scene3">
+    <h2 class="cake-title">Make a Wish</h2>
+    <p class="cake-sub">Close your eyes and blow out the candle, Houyam</p>
+
+    <div class="cake-svg-wrap">
+      <svg viewBox="0 0 220 210" width="100%" height="100%" aria-label="Birthday cake with candle">
+        <ellipse cx="110" cy="184" rx="86" ry="12" fill="#e6cfa8" stroke="#f5d08a" stroke-width="1.5" />
+        <rect x="44" y="132" width="132" height="48" rx="10" fill="#9d174d" stroke="#f9a8d4" stroke-width="1.5" />
+        <path d="M44 144 Q60 156 76 144 T108 144 T140 144 T176 144 L176 136 Q110 128 44 136 Z" fill="#fff7ed" />
+        <rect x="64" y="90" width="92" height="42" rx="9" fill="#831843" stroke="#f9a8d4" stroke-width="1.5" />
+        <path d="M64 100 Q78 110 92 100 T120 100 T156 100 L156 93 Q110 86 64 93 Z" fill="#fff7ed" />
+        <rect x="105" y="54" width="10" height="36" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="1.2" />
+        <g class="flame" id="candleFlame">
+          <path d="M110 24 C118 34, 118 46, 110 51 C102 46, 102 34, 110 24 Z" fill="#fbbf24" />
+          <path d="M110 33 C114 39, 114 46, 110 49 C106 46, 106 39, 110 33 Z" fill="#fef3c7" />
+        </g>
+        <circle class="smoke-puff" id="smoke1" cx="110" cy="24" r="5" fill="#e5e7eb" />
+        <circle class="smoke-puff" id="smoke2" cx="114" cy="16" r="7" fill="#f3f4f6" />
+      </svg>
+    </div>
+
+    <button class="glow-btn" id="blowBtn" type="button">Blow the Candle</button>
+    <div class="wish-msg" id="wishMsg">Wish made ✨ Now watch the stars...</div>
+    <button class="glow-btn" id="toGalaxyBtn" type="button" style="display:none;">open my birthday gift</button>
+  </section>
+
+  <!-- Scene 4: Galaxy -> Star Portrait -->
+  <section class="scene" id="scene4">
+    <div class="galaxy-stage">
+      <img class="portrait-ghost" id="portraitGhost" alt="Houyam portrait glow" />
+      <canvas id="galaxyCanvas" width="460" height="460"></canvas>
+    </div>
+    <button class="glow-btn" id="tapBtn" type="button">Tap!</button>
+
+    <div class="fallback-note" id="fallbackNote">
+      <span>تعذر قراءة الصورة تلقائياً من المجلد، اختر صورتها هنا لتتكوّن بالنجوم:</span>
+      <input type="file" id="manualPhotoInput" accept="image/*" />
+    </div>
+
+    <div class="portrait-title" id="portraitTitle">Happy Birthday, HOUYAM</div>
+    <div class="portrait-sub" id="portraitSub">Forever shining in my sky — Yassir</div>
+  </section>
+
+  <script>
+    // Background twinkling stars
+    const bgCanvas = document.getElementById('starCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgStars = [];
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      bgStars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        a: Math.random(),
+        d: Math.random() * 0.015 + 0.005
+      }));
+    }
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgStars.forEach(s => {
+        s.a += s.d;
+        if (s.a >= 1 || s.a <= 0.15) s.d *= -1;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(255, 240, 250, ${s.a})`;
+        bgCtx.fill();
+      });
+      requestAnimationFrame(animateBg);
+    }
+
+    window.addEventListener('resize', resizeBg);
+    resizeBg();
+    animateBg();
+
+    // Gentle optional melody
+    let audioCtx = null;
+    let melodyTimer = null;
+    let musicOn = false;
+    const musicBtn = document.getElementById('musicBtn');
+
+    musicBtn.addEventListener('click', () => {
+      musicOn = !musicOn;
+      musicBtn.textContent = musicOn ? 'Melody: On' : 'Melody: Off';
+      if (musicOn) {
+        const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+        let i = 0;
+        melodyTimer = setInterval(() => {
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(notes[i % notes.length], audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.linearRampToValueAtTime(0.03, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.9);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.95);
+            i++;
+          } catch (e) {}
+        }, 900);
+      } else if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+    });
+
+    // Scene navigation
+    const scene1 = document.getElementById('scene1');
+    const scene2 = document.getElementById('scene2');
+    const scene3 = document.getElementById('scene3');
+    const scene4 = document.getElementById('scene4');
+
+    const envelopeWrap = document.getElementById('envelopeWrap');
+    const toCakeBtn = document.getElementById('toCakeBtn');
+    const blowBtn = document.getElementById('blowBtn');
+    const candleFlame = document.getElementById('candleFlame');
+    const smoke1 = document.getElementById('smoke1');
+    const smoke2 = document.getElementById('smoke2');
+    const wishMsg = document.getElementById('wishMsg');
+    const toGalaxyBtn = document.getElementById('toGalaxyBtn');
+
+    const tapBtn = document.getElementById('tapBtn');
+    const fallbackNote = document.getElementById('fallbackNote');
+    const manualPhotoInput = document.getElementById('manualPhotoInput');
+    const portraitGhost = document.getElementById('portraitGhost');
+    const portraitTitle = document.getElementById('portraitTitle');
+    const portraitSub = document.getElementById('portraitSub');
+
+    envelopeWrap.addEventListener('click', () => {
+      envelopeWrap.classList.add('opening');
+      setTimeout(() => {
+        scene1.classList.remove('active');
+        scene2.classList.add('active');
+      }, 750);
+    });
+
+    toCakeBtn.addEventListener('click', () => {
+      scene2.classList.remove('active');
+      scene3.classList.add('active');
+    });
+
+    function spawnConfetti() {
+      const colors = ['#f5d08a', '#f472b6', '#c084fc', '#fde68a', '#ffffff'];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (2.3 + Math.random() * 2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.5) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5000);
+      }
+    }
+
+    blowBtn.addEventListener('click', () => {
+      candleFlame.classList.add('blown');
+      smoke1.classList.add('active');
+      smoke2.classList.add('active');
+      wishMsg.classList.add('show');
+      blowBtn.style.display = 'none';
+      toGalaxyBtn.style.display = 'inline-block';
+      spawnConfetti();
+    });
+
+    toGalaxyBtn.addEventListener('click', () => {
+      scene3.classList.remove('active');
+      scene4.classList.add('active');
+      initGalaxy();
+    });
+
+    // Galaxy -> Star Portrait Engine
+    const gCanvas = document.getElementById('galaxyCanvas');
+    const gCtx = gCanvas.getContext('2d');
+    const W = gCanvas.width;
+    const H = gCanvas.height;
+    let particles = [];
+    let mode = 'galaxy';
+    let angleOffset = 0;
+
+    function initGalaxy() {
+      particles = [];
+      const count = 2400;
+      const palette = ['#f9a8d4', '#f472b6', '#c084fc', '#fde68a', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const arm = i % 3;
+        const radius = Math.pow(Math.random(), 0.75) * (W * 0.44);
+        const angle = (arm * (Math.PI * 2 / 3)) + (radius * 0.032) + (Math.random() - 0.5) * 0.5;
+        particles.push({
+          angle,
+          radius,
+          x: W / 2 + Math.cos(angle) * radius,
+          y: H / 2 + Math.sin(angle) * radius,
+          tx: W / 2,
+          ty: H / 2,
+          size: Math.random() * 1.9 + 0.7,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+      animateGalaxy();
+    }
+
+    function animateGalaxy() {
+      gCtx.clearRect(0, 0, W, H);
+      angleOffset += mode === 'galaxy' ? 0.01 : 0.0008;
+
+      particles.forEach(p => {
+        if (mode === 'galaxy') {
+          const a = p.angle + angleOffset;
+          p.x = W / 2 + Math.cos(a) * p.radius;
+          p.y = H / 2 + Math.sin(a) * p.radius;
+        } else {
+          p.x += (p.tx - p.x) * 0.095;
+          p.y += (p.ty - p.y) * 0.095;
+        }
+
+        gCtx.beginPath();
+        gCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        gCtx.fillStyle = p.color;
+        gCtx.fill();
+      });
+
+      requestAnimationFrame(animateGalaxy);
+    }
+
+    function sampleImageToParticles(img, srcUrl) {
+      try {
+        const off = document.createElement('canvas');
+        off.width = W;
+        off.height = H;
+        const oCtx = off.getContext('2d');
+
+        const scale = Math.max(W / img.width, H / img.height);
+        const iw = img.width * scale;
+        const ih = img.height * scale;
+        const ix = (W - iw) / 2;
+        const iy = (H - ih) / 2;
+
+        oCtx.save();
+        oCtx.beginPath();
+        oCtx.arc(W / 2, H / 2, W * 0.48, 0, Math.PI * 2);
+        oCtx.clip();
+        oCtx.filter = 'grayscale(1) contrast(1.65) brightness(1.12)';
+        oCtx.drawImage(img, ix, iy, iw, ih);
+        oCtx.restore();
+
+        const data = oCtx.getImageData(0, 0, W, H).data;
+        const targets = [];
+        const step = 2;
+
+        for (let y = 0; y < H; y += step) {
+          for (let x = 0; x < W; x += step) {
+            const dx = x - W / 2;
+            const dy = y - H / 2;
+            const dist = Math.hypot(dx, dy);
+            if (dist > W * 0.48) continue;
+
+            const idx = (y * W + x) * 4;
+            const lum = data[idx];
+            const a = data[idx + 3];
+            const edgeFade = Math.max(0.15, 1 - Math.pow(dist / (W * 0.48), 2.4));
+
+            if (a > 80 && lum > 28) {
+              const weight = lum > 150 ? 2 : 1;
+              for (let k = 0; k < weight; k++) {
+                const isHighlight = lum > 185;
+                const r = isHighlight ? 255 : Math.min(255, Math.round(lum * 0.92 + 55));
+                const g = isHighlight ? 240 : Math.min(255, Math.round(lum * 0.72 + 25));
+                const b = isHighlight ? 255 : Math.min(255, Math.round(lum * 0.96 + 75));
+                const alpha = Math.min(1, (lum / 215) * edgeFade + 0.25);
+
+                targets.push({
+                  x: x + (Math.random() - 0.5) * 1.1,
+                  y: y + (Math.random() - 0.5) * 1.1,
+                  color: `rgba(${r},${g},${b},${alpha.toFixed(2)})`,
+                  size: isHighlight ? 1.45 : (lum > 110 ? 1.15 : 0.9)
+                });
+              }
+            }
+          }
+        }
+
+        if (targets.length === 0) return false;
+
+        for (let i = targets.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [targets[i], targets[j]] = [targets[j], targets[i]];
+        }
+
+        const desired = Math.min(targets.length, 11000);
+        while (particles.length < desired) {
+          particles.push({
+            angle: Math.random() * Math.PI * 2,
+            radius: Math.random() * (W * 0.44),
+            x: Math.random() * W,
+            y: Math.random() * H,
+            tx: W / 2,
+            ty: H / 2,
+            size: 1.1,
+            color: '#f9a8d4'
+          });
+        }
+
+        particles.forEach((p, idx) => {
+          const t = targets[idx % targets.length];
+          p.tx = t.x;
+          p.ty = t.y;
+          p.color = t.color;
+          p.size = t.size;
+        });
+
+        mode = 'forming';
+        fallbackNote.style.display = 'none';
+
+        if (srcUrl) {
+          portraitGhost.src = srcUrl;
+        }
+
+        setTimeout(() => {
+          portraitGhost.classList.add('show');
+          portraitTitle.classList.add('show');
+          portraitSub.classList.add('show');
+        }, 950);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function tryLoadCandidates(candidates, idx = 0) {
+      if (idx >= candidates.length) {
+        fallbackNote.style.display = 'flex';
+        return;
+      }
+      const url = candidates[idx];
+      const img = new Image();
+      img.onload = () => {
+        const ok = sampleImageToParticles(img, url);
+        if (!ok) fallbackNote.style.display = 'flex';
+      };
+      img.onerror = () => tryLoadCandidates(candidates, idx + 1);
+      img.src = url;
+    }
+
+    tapBtn.addEventListener('click', () => {
+      tapBtn.style.display = 'none';
+      tryLoadCandidates(['houyam.jpg', 'houyam.jpg.jpg', 'houyam.jpeg', 'houyam.png']);
+    });
+
+    manualPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => sampleImageToParticles(img, dataUrl);
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
